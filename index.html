@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e6ed">
+<title>Happy Birthday, My Love ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
+:root{--rose:#b84f78;--deep:#71354e;--blush:#f8e6ed;--cream:#fffaf6;--gold:#c69b75}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:var(--deep);background:var(--blush);min-height:100vh;overflow-x:hidden}
+button{font:inherit}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px;text-align:center;background:radial-gradient(circle at 20% 15%,#fff9f6 0,transparent 36%),linear-gradient(135deg,#f8e4ec,#fff8f2 55%,#f3dce6)}
+.hidden{display:none!important}
+.wrap{width:min(100%,760px);margin:auto}
+.eyebrow{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--rose);margin-bottom:17px}
+h1,h2,.script{font-family:'Playfair Display',serif}
+h1{font-size:clamp(2.25rem,7vw,4.4rem);line-height:1.12;font-weight:500}
+.lead{margin:17px auto 0;max-width:500px;line-height:1.8;color:#80566a}
+.envelope-stage{height:230px;display:grid;place-items:center;margin:22px auto 10px}
+.envelope{position:relative;width:min(290px,78vw);height:180px;cursor:pointer;filter:drop-shadow(0 16px 20px #8e53612b);transition:transform .3s}
+.envelope:hover{transform:translateY(-4px)}
+.env-back{position:absolute;inset:0;background:#d98eaa;border-radius:9px}
+.env-paper{position:absolute;left:8%;width:84%;height:83%;bottom:5px;background:#fffdf9;border-radius:5px;transition:transform 1s;z-index:1}
+.env-front{position:absolute;inset:0;background:#edb2c7;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:9px;z-index:3}
+.env-flap{position:absolute;inset:0;background:#d985a5;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .8s;z-index:4}
+.seal{position:absolute;z-index:5;left:50%;top:59%;transform:translate(-50%,-50%);width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#a83f69;color:white;font-size:22px}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .env-paper{transform:translateY(-95px)}
+.envelope.open .seal{opacity:0}
+.primary{border:0;border-radius:999px;background:linear-gradient(135deg,#a93f6b,#d77f9f);color:white;padding:14px 25px;letter-spacing:.07em;font-weight:600;cursor:pointer;box-shadow:0 9px 22px #a94b702c;transition:.2s}
+.primary:hover{transform:translateY(-2px);box-shadow:0 12px 25px #a94b7040}
+.letter-card{width:min(100%,760px);background:var(--cream);border:1px solid #e9c8d3;border-radius:22px;padding:clamp(24px,5vw,52px);box-shadow:0 18px 55px #75475b17}
+.letter-card h1{font-size:clamp(2rem,6vw,3.3rem);color:var(--rose)}
+.rose{font-size:2rem;margin:12px}
+.message{text-align:left;line-height:1.95;font-size:clamp(.92rem,2vw,1rem);color:#654b57;margin:20px 0}
+.message p+p{margin-top:16px}
+.signature{font-family:'Playfair Display',serif;font-style:italic;color:var(--rose);font-size:1.55rem;margin:22px 0}
+.memories{width:min(100%,680px)}
+.memories h1{font-size:clamp(2rem,6vw,3.3rem);color:var(--rose)}
+.frame{position:relative;width:min(100%,460px);height:min(65vh,570px);min-height:340px;margin:25px auto 15px;padding:10px;background:#fff;border:1px solid #dfb7c6;border-radius:18px;box-shadow:0 18px 45px #75475b25}
+.frame img{width:100%;height:100%;object-fit:contain;background:#f8f0f2;border-radius:10px;display:block;opacity:1;transition:opacity .22s}
+.count{position:absolute;right:20px;bottom:20px;background:#71354edc;color:white;border-radius:20px;padding:7px 12px;font-size:.75rem}
+.caption{font-family:'Playfair Display',serif;font-style:italic;color:var(--rose);font-size:1.2rem;margin:15px}
+.controls{display:flex;justify-content:center;gap:18px;margin:16px}
+.arrow{width:46px;height:46px;border:0;border-radius:50%;background:#b84f78;color:#fff;font-size:1.25rem;cursor:pointer}
+.dots{display:flex;justify-content:center;gap:8px;margin:15px 0 27px;flex-wrap:wrap}
+.dot{width:9px;height:9px;border:0;border-radius:50%;background:#e4b8c8;cursor:pointer}
+.dot.active{background:#a83f69;transform:scale(1.35)}
+.final-card{max-width:620px}
+.final-card .heart{font-size:4.5rem;animation:pulse 1.5s infinite}
+.final-card h2{font-size:clamp(1.7rem,5vw,2.6rem);color:var(--rose);margin:22px 0}
+.final-card p{line-height:1.9}
+@keyframes pulse{50%{transform:scale(1.13)}}
+.floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.floaty{position:absolute;bottom:-35px;animation:rise 8s linear forwards;opacity:.75}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@media(max-width:520px){.screen{padding:22px 14px}.letter-card{padding:25px 20px}.frame{height:58vh;min-height:320px}.message{line-height:1.85}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="floaties" id="floaties" aria-hidden="true"></div>
+
+<section class="screen" id="welcome">
+  <div class="wrap">
+    <p class="eyebrow">A little surprise, made just for you</p>
+    <h1>For Someone<br>Very Special <span aria-hidden="true">❤️</span></h1>
+    <p class="lead">A letter is waiting for you. Tap the envelope to open your birthday surprise.</p>
+    <div class="envelope-stage">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your birthday envelope">
+        <div class="env-back"></div><div class="env-paper"></div><div class="env-flap"></div><div class="env-front"></div><div class="seal">♥</div>
+      </div>
+    </div>
+    <button class="primary" id="openBtn">OPEN YOUR LETTER ❤️</button>
+  </div>
+</section>
+
+<section class="screen hidden" id="letterScreen">
+  <article class="letter-card">
+    <p class="eyebrow">A letter from my heart</p>
+    <h1>Happy Birthday, My Love!</h1>
+    <div class="rose">🌹</div>
+    <div class="message">
+      <p>Happy birthday to the woman who holds my heart. Even on the days we clash and I act a bit distant, my love for you never wavers. Thank you for being my rock, for loving me through my flaws, and for staying by my side. I pray for your continued success, endless blessings, and a life filled with happiness. I hope we keep growing together and end up building a future that lasts forever. You deserve the world, sweetheart.</p>
+      <p>Even when we clash or I pull away, your love remains my anchor. I know I’m not always easy, and my nonchalance can be hard to handle, yet you stay. Thank you for loving me through my flaws and teaching me how to be better just by being you. My deepest prayer is that we keep growing, weathering every storm together, and building a future that lasts forever. You mean everything to me, happy birthday.</p>
+    </div>
+    <div class="signature">Forever yours ❤️</div>
+    <button class="primary" id="memoriesBtn">SEE YOUR BEAUTIFUL MEMORIES →</button>
+  </article>
+</section>
+
+<section class="screen hidden" id="memoriesScreen">
+  <div class="memories">
+    <p class="eyebrow">Ten moments, endless memories</p>
+    <h1>Beautiful Memories ❤️</h1>
+    <p class="lead">A little collection of moments worth keeping.</p>
+    <div class="frame">
+      <img id="photo" src="images/photo1.png" alt="A birthday memory" />
+      <span class="count" id="count">01 / 10</span>
+    </div>
+    <p class="caption" id="caption">A memory to treasure ❤️</p>
+    <div class="controls">
+      <button class="arrow" id="prev" aria-label="Previous photo">‹</button>
+      <button class="arrow" id="next" aria-label="Next photo">›</button>
+    </div>
+    <div class="dots" id="dots" aria-label="Choose a photo"></div>
+    <button class="primary" id="finalBtn">ONE LAST SURPRISE ❤️</button>
+  </div>
+</section>
+
+<section class="screen hidden" id="finalScreen">
+  <div class="final-card">
+    <div class="heart">❤️</div>
+    <p class="eyebrow">My wish for you</p>
+    <h1>To My Forever Person</h1>
+    <p>May your new year be filled with beautiful moments, great achievements, peace, laughter and endless blessings.</p>
+    <h2>Forever isn't long enough with you.</h2>
+    <h1>HAPPY BIRTHDAY, MY LOVE!</h1>
+    <p class="signature">With all my love ❤️</p>
+  </div>
+</section>
+
+<script>
+const photoFiles = [
+  "photo1.png", "photo2.jpg", "photo3.jpg", "photo4.jpg", "photo5.jpg",
+  "photo6.jpg", "photo7.jpg", "photo8.jpg", "photo9.jpg", "photo10.jpg"
+];
+const captions = [
+  "A beautiful memory together ❤️",
+  "A smile that brightens the day 🌸",
+  "Simply lovely 💗",
+  "A moment to remember ✨",
+  "Grace and beauty 🌷",
+  "A lovely moment ❤️",
+  "Always worth celebrating 🌹",
+  "A little piece of happiness 💕",
+  "One of your many beautiful moments 🌺",
+  "A memory to keep close ❤️"
+];
+
+const screens = ["welcome","letterScreen","memoriesScreen","finalScreen"];
+function showScreen(id){
+  screens.forEach(name => document.getElementById(name).classList.toggle("hidden", name !== id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+const envelope = document.getElementById("envelope");
+const openBtn = document.getElementById("openBtn");
+function openLetter(){
+  envelope.classList.add("open");
+  openBtn.disabled = true;
+  openBtn.textContent = "OPENING YOUR LETTER...";
+  setTimeout(() => showScreen("letterScreen"), 1050);
+}
+openBtn.addEventListener("click", openLetter);
+envelope.addEventListener("click", openLetter);
+envelope.addEventListener("keydown", e => {
+  if(e.key === "Enter" || e.key === " "){e.preventDefault();openLetter();}
+});
+
+document.getElementById("memoriesBtn").addEventListener("click", () => showScreen("memoriesScreen"));
+document.getElementById("finalBtn").addEventListener("click", () => showScreen("finalScreen"));
+
+let current = 0;
+const photo = document.getElementById("photo");
+const count = document.getElementById("count");
+const caption = document.getElementById("caption");
+const dots = document.getElementById("dots");
+
+function renderDots(){
+  dots.innerHTML = "";
+  photoFiles.forEach((_,i)=>{
+    const dot = document.createElement("button");
+    dot.className = "dot" + (i === current ? " active" : "");
+    dot.setAttribute("aria-label", `Show photo ${i+1}`);
+    dot.addEventListener("click",()=>showPhoto(i));
+    dots.appendChild(dot);
+  });
+}
+function showPhoto(index){
+  current = (index + photoFiles.length) % photoFiles.length;
+  photo.style.opacity = "0";
+  setTimeout(()=>{
+    photo.src = "images/" + photoFiles[current];
+    count.textContent = String(current+1).padStart(2,"0") + " / 10";
+    caption.textContent = captions[current];
+    photo.style.opacity = "1";
+    [...dots.children].forEach((dot,i)=>dot.classList.toggle("active",i===current));
+  },140);
+}
+photo.addEventListener("error",()=>{
+  caption.textContent = "Please check that all 10 photos are inside the images folder.";
+});
+document.getElementById("prev").addEventListener("click",()=>showPhoto(current-1));
+document.getElementById("next").addEventListener("click",()=>showPhoto(current+1));
+renderDots();
+
+const floaties = document.getElementById("floaties");
+function makeHeart(){
+  const heart = document.createElement("span");
+  heart.className = "floaty";
+  heart.textContent = Math.random() > .5 ? "♥" : "♡";
+  heart.style.left = Math.random()*100 + "%";
+  heart.style.fontSize = (12+Math.random()*18) + "px";
+  heart.style.animationDuration = (6+Math.random()*5) + "s";
+  floaties.appendChild(heart);
+  setTimeout(()=>heart.remove(),11000);
+}
+setInterval(makeHeart,850);
+</script>
+</body>
+</html>
